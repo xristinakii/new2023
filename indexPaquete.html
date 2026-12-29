@@ -1,150 +1,149 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PcBack  Store</title>
-    <style>
-        /* CSS styles */
-header {
-    background-color: #9a2df5a6;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pachet</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #5A2A82;
+    margin: 0;
     color: #fff;
-    padding: 10px;
+}
+
+/* TITLU */
+h1 {
+    margin: 50px 0;
+    font-size: 5em;
+    font-weight: bold;
+    text-align: center;
+
+    background: linear-gradient(135deg, #C08BFF, #5A2A82);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 12px rgba(192,139,255,.8),
+        0 0 22px rgba(246,183,60,.6);
+}
+
+/* 🔥 CONTAINER – DOAR ARANJARE (2 PE RÂND) */
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    padding: 40px;
+    max-width: 1800px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* BOX – centru pentru pachet */
+.box {
+    display: flex;
+    justify-content: center;
+}
+
+/* 🔴 PACHET – FORMA RĂMÂNE LA FEL */
+.package {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border: 2px solid #F6B73C;
+    background-color: rgba(90, 42, 130, 0.4);
+    border-radius: 14px;
+
+    padding: 12px;
+    width: 100%;
+    max-width: 820px;   /* IMPORTANT – păstrează forma */
+    box-sizing: border-box;
+
+    box-shadow: 0 0 25px rgba(192, 139, 255, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.package:hover {
+    transform: scale(1.02);
+    box-shadow:
+        0 0 30px rgba(246, 183, 60, 0.9),
+        0 0 55px rgba(192, 139, 255, 0.8);
+}
+
+/* IMAGINI – NU LE ATINGEM POZIȚIA */
+.package img {
+    border-radius: 10px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ZONA DE SUS – 2 imagini */
+.package-images {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+/* DIMENSIUNI IMAGINI – CA ÎNAINTE */
+.gif-img,
+.pstylegif-img {
+    width: 45%;
+}
+
+.pcback-img {
+    margin-top: 18px;
+    width: 95%;
+}
+
+/* TEXT */
+.name {
+    margin-top: 12px;
+    color: #C08BFF;
+    font-weight: bold;
     text-align: center;
 }
-        @media only screen and (max-width:700px) {
-  /* Mobile-specific styles go here */
-.content h2 {
-    font-size: 16px;
-  }
 
-  .box,
-  .box2 {
-    padding: 10px;
-  }
+.price {
+    margin-top: 4px;
+    color: #F6B73C;
+    font-weight: bold;
+    text-align: center;
+}
 
-  .container {
-    padding: 10px;
-  }
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
 
-  .background-img {
-    height: 300px;
-    width: 90%;
-    margin: 10% auto;
-  }
+    .package {
+        max-width: 95%;
+    }
+}
 
-  .box,
-  .box2 {
-    width: 250px;
-    height: 250px;
-    left: 50%;
-    transform: translateX(-50%);
-  }  
-    
-}  
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-           background-image: url("https://i.postimg.cc/C548DM8m/gold-texture.jpg");
-            background-size: cover;
-        }
-      
-        .sephiroth-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .sephiroth-menu {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-        .sephiroth-menu ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-        }
-        .sephiroth-menu li {
-            margin-right: 20px;
-        }
-        .sephiroth-menu li a {
-            color: #fff;
-            text-decoration: none;
-        }
-        .sephiroth-image-item {
-            display: inline-block;
-            width: 10%;
-            padding: 10px;
-            text-align: center;
-            cursor: pointer;
-        }
-        .sephiroth-image-item img {
-            width: 100%;
-            max-height: 450px;
-        }
-        .sephiroth-modal {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.8);
-        }
-        .sephiroth-modal-content {
-            display: block;
-            margin: 50px auto;
-            width: 80%;
-            max-width: 800px;
-            max-height: 80%;
-        }
-        .sephiroth-modal-content img {
-            display: block;
-            margin: 0 auto;
-            max-width: 100%;
-            max-height: 100%;
-        }
-        .sephiroth-close-button {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background-color: #333;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-    </style>
+</style>
 </head>
+
 <body>
-    <div class="sephiroth-container">
-        <header> <h1 style="text-align: center;">PC Back Gif</h1>
-</header>
-<section id="outer">
-            <h2></h2>
 
+<h1>Pachets</h1>
 
-  <div class="box">
-        <div class="package"><div class="package-images"><img src="https://i.ibb.co/h1ZG1mcp/gif.gif" alt="Gif 1" class="gif-img"><img src="https://i.ibb.co/VcdNjztp/pstyle.gif" alt="PStyle Gif 1" class="pstylegif-img"></div><div><img src="https://i.ibb.co/fcfn93j/anigif.gif" alt="PCBack Gif 1" class="pcback-img"></div><div class="name">Pachet 2</div><div class="price">price: 2000 xats</div></div>    
+<!-- 🔥 UN SINGUR CONTAINER -->
+<div class="container">
+
+    <!-- EXEMPLU – PACHET 1 -->
         
 
-        
-    </div>
+     <div class="box">
+        <div class="package"><div class="package-images"><img src="https://i.ibb.co/WN6pMcHd/gif1.gif" alt="Gif 1" class="gif-img"><img src="https://i.ibb.co/ZRdLxB1Q/pstyle1.gif" alt="PStyle Gif 1" class="pstylegif-img"></div><div><img src="https://i.ibb.co/7xzrsHkS/pv.gif" alt="PCBack Gif 1" class="pcback-img"></div><div class="name">Pachet 1</div><div class="price">price: 2000 xats</div></div>    
 
-
-
-
-
-
-
-
-
+ </div>
     
-                <p>Price: 600 xats</p>
-            </div>
+</script>
+</body>
+</html>
