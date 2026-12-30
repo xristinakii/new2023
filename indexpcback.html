@@ -1,95 +1,200 @@
 <!doctype html>
 
- <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galerie  PcBack</title>
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie ❤ PcBack</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        /* Stilurile existente */
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #0c1575; /* Fundal albastru închis */
-            background-size: cover;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0;
-            min-height: 100vh;
-            overflow-y: auto;
-        }
+    body {
+      background: radial-gradient(circle at top center, #3b1763 0%, #240d42 60%, #16072b 100%);
+      background-color: #240d42;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
 
-        h1 {
-            margin-top: 20px;
-            color: #1E90FF; /* Albastru deschis */
-            text-shadow: 0 0 10px rgba(30, 144, 255, 0.7); /* Glow albastru */
-            font-size: 3em;
-            font-weight: bold;
-            background: linear-gradient(135deg, #1E90FF, #00008B); /* Tonuri de albastru */
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textGlow 1.5s ease-in-out infinite;
-        }
+    /* Εφέ αστεριών στο φόντο */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px);
+      background-size: 250px 250px, 150px 150px;
+      background-position: 0 0, 50px 80px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        .gallery {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin: 20px;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
 
-        .gallery-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border: 2px solid #00008B; /* Albastru închis */
-            padding: 10px;
-            background-color: rgba(0, 0, 139, 0.8); /* Albastru închis transparent */
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(30, 144, 255, 0.7); /* Glow albastru */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+    /* Κεντρικό Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(83, 43, 128, 0.75) 0%, rgba(52, 23, 89, 0.85) 100%);
+      border: 1px solid rgba(196, 155, 255, 0.35);
+      border-radius: 28px;
+      padding: 45px 20px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 0 25px rgba(186, 135, 255, 0.15);
+      margin-bottom: 30px;
+    }
 
-        .gallery-item:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(30, 144, 255, 1); /* Glow albastru mai intens */
-        }
+    .hero-icons {
+      font-size: 16px;
+      color: #e0c3fc;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
 
-        .gallery-item img {
-            width: 728px;
-            height: 486px;
-            border-radius: 10px;
-            transition: opacity 0.5s ease;
-        }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(216, 174, 255, 0.75);
+      margin-bottom: 10px;
+    }
 
-        .gallery-item img:hover {
-            opacity: 0.8;
-        }
+    .hero-subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      color: #d4b8f5;
+      text-transform: uppercase;
+    }
 
-        .name {
-            margin-top: 5px;
-            color: #1E90FF; /* Albastru deschis */
-            font-weight: bold;
-            font-size: 1.1em;
-            text-shadow: 0 0 5px rgba(30, 144, 255, 0.7); /* Glow albastru */
-        }
+    /* Κείμενο καλωσορίσματος */
+    .welcome-text {
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #e8daf8;
+      margin-bottom: 28px;
+    }
 
-        .price {
-            margin-top: 10px;
-            color: #1E90FF; /* Albastru deschis */
-            font-weight: bold;
-            font-size: 1.2em;
-            text-shadow: 0 0 5px rgba(30, 144, 255, 0.7); /* Glow albastru */
-        }
+    /* Τίτλος Ενότητας */
+    .section-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 45px 0 30px;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(200, 145, 255, 0.6);
+    }
 
-        @keyframes textGlow {
-            0% { text-shadow: 0 0 5px rgba(30, 144, 255, 0.5); }
-            50% { text-shadow: 0 0 15px rgba(30, 144, 255, 1); }
-            100% { text-shadow: 0 0 5px rgba(30, 144, 255, 0.5); }
-        }
-    </style>
+    /* Πλέγμα (Grid) για τα μοντέλα - 2 ανά σειρά */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 28px;
+    }
+
+    @media (max-width: 550px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 2rem;
+        letter-spacing: 4px;
+      }
+    }
+
+    /* Κάρτα κάθε PcBack */
+    .card {
+      background: rgba(65, 31, 107, 0.55);
+      border: 1px solid rgba(196, 155, 255, 0.3);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(224, 195, 252, 0.7);
+      box-shadow: 0 12px 30px rgba(145, 75, 235, 0.4);
+    }
+
+    .card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.95rem;
+    }
+
+    .card-name {
+      font-weight: 700;
+      color: #f3e8ff;
+      letter-spacing: 1px;
+    }
+
+    .card-price {
+      background: rgba(164, 94, 245, 0.3);
+      border: 1px solid rgba(209, 168, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+  </style>
 </head>
-<h1>Galerie ❤️ PcBack</h1>
+<body>
+
+  <div class="container">
+    <!-- Banner -->
+    <div class="hero-banner">
+      <div class="hero-icons">♛ ✦ ♛</div>
+      <h1 class="hero-title">CHRISTINA</h1>
+      <div class="hero-subtitle">✦ MY PURPLE WORLD ✦</div>
+    </div>
+
+    <!-- Υπότιτλος -->
+    <div class="welcome-text">
+      Καλώς ήρθες στη συλλογή μου! ✨<br>
+      Διάλεξε το πακέτο που σου αρέσει.
+    </div>
+
+    <!-- Ενότητα GIF -->
+    <h2 class="section-title">✦ ΤΑ ΜΟΝΤΕΛΑ ΜΟΥ (GIF) ✦</h2>
+    <div class="gallery-grid" id="gif-gallery"></div>
+
+    <!-- Ενότητα NO GIF -->
+    <h2 class="section-title">✦ ΤΑ ΜΟΝΤΕΛΑ ΜΟΥ (NO GIF) ✦</h2>
+    <div class="gallery-grid" id="nogif-gallery"></div>
+  </div>
+
+  <script>
 <div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/vT88Zxm3/anigif.gif" alt="pcbackgif1.gif"><div class="name">TEST</div>
 
 <div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/vT88Zxm3/anigif.gif" alt="pcbackgif1.gif"><div class="name">gif 01</div><div class="price">Price: 600 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/gr9yQMvT/anigif.gif" alt="pcbackgif2.gif"><div class="name">gif 02</div><div class="price">Price: 600 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/L8w32YJn/anigif.gif" alt="pcbackgif3.gif"><div class="name">gif 03</div><div class="price">Price: 600 xats</div></div><div 
