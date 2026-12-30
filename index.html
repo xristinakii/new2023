@@ -66,13 +66,48 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-            overflow: hidden;
+            overflow: visible;
             border: 5px solid #e8caff;
             box-shadow: 0 0 0 5px rgba(139, 66, 190, .45), 0 0 28px rgba(213, 159, 255, .8);
             background: #35134e;
         }
 
-        .avatar { width: 100%; height: 100%; object-fit: cover; }
+        .avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+        /* Circular glitter around avatar */
+        .avatar-glitter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 190px;
+            height: 190px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .avatar-glitter span {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #fff 0%, #e0b0ff 40%, #fff 60%, #c084fc 100%);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            box-shadow: 
+                0 0 8px #fff,
+                0 0 15px #fff,
+                0 0 25px #e0b0ff,
+                0 0 35px #c084fc,
+                0 0 45px #a855f7;
+            animation: rotateGlitter 10s linear infinite, diamondShine 1.5s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        @keyframes diamondShine {
+            0% { opacity: 0.6; filter: brightness(1); }
+            100% { opacity: 1; filter: brightness(1.8); }
+        }
+        @keyframes rotateGlitter {
+            from { transform: rotate(0deg) translateX(88px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(88px) rotate(-360deg); }
+        }
 
         .profile-details {
             text-align: center;
@@ -263,6 +298,7 @@ body::before {
     <div class="profile-container">
         <div class="profile-cover"></div>
         <div class="avatar-container">
+            <div class="avatar-glitter" id="avatarGlitter"></div>
             <img src="https://xatimg.com/image/JwE07LpMRg9A.png" alt="Avatar" class="avatar">
         </div>
         <div class="profile-details">
@@ -308,4 +344,18 @@ body::before {
 
 
 
-</div></body></html>
+</div></body>
+<script>
+    // Generate circular glitter around avatar
+    const glitterContainer = document.getElementById('avatarGlitter');
+    for (let i = 0; i < 18; i++) {
+        const spark = document.createElement('span');
+        const angle = (i / 18) * 360;
+        spark.style.left = '50%';
+        spark.style.top = '50%';
+        spark.style.animationDelay = (i * 0.15) + 's';
+        spark.style.transform = `rotate(${angle}deg) translateX(88px)`;
+        glitterContainer.appendChild(spark);
+    }
+</script>
+</html>
