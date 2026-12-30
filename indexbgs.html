@@ -1,32 +1,111 @@
-<!doctype html>
-
- <meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galerie  Baground❤️ Players</title>
+    <title>Christina - Background Players</title>
     <style>
-        /* Stilurile existente */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Arial', sans-serif;
-            background-color: #0c1575; /* Fundal albastru închis */
-            background-size: cover;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #3d0066 0%, #5a0090 30%, #4a0080 70%, #2a004a 100%);
+            background-image: 
+                radial-gradient(circle, rgba(255,255,255,0.12) 1.5px, transparent 1.5px),
+                linear-gradient(180deg, #3d0066 0%, #5a0090 30%, #4a0080 70%, #2a004a 100%);
+            background-size: 25px 25px, 100% 100%;
             min-height: 100vh;
-            overflow-y: auto;
+            color: #fff;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        h1 {
-            margin-top: 20px;
-            color: #1E90FF; /* Albastru deschis */
-            text-shadow: 0 0 10px rgba(30, 144, 255, 0.7); /* Glow albastru */
-            font-size: 3em;
-            font-weight: bold;
-            background: linear-gradient(135deg, #1E90FF, #00008B); /* Tonuri de albastru */
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textGlow 1.5s ease-in-out infinite;
+        .glitter {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .glitter span {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #fff, 0 0 12px #e0b0ff;
+            animation: sparkle 2.5s infinite ease-in-out;
+            opacity: 0;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .butterfly {
+            position: fixed;
+            font-size: 2.5rem;
+            z-index: 2;
+            pointer-events: none;
+            animation: fly linear infinite;
+            filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 20px #c084fc);
+        }
+        @keyframes fly {
+            0% { transform: translateX(-15vw) translateY(var(--y)) rotate(-10deg); opacity: 0; }
+            8% { opacity: 1; }
+            92% { opacity: 1; }
+            100% { transform: translateX(115vw) translateY(calc(var(--y) - 10vh)) rotate(15deg); opacity: 0; }
+        }
+        .b1 { --y: 10vh; animation-duration: 16s; animation-delay: 0s; }
+        .b2 { --y: 25vh; animation-duration: 20s; animation-delay: 3s; }
+        .b3 { --y: 40vh; animation-duration: 14s; animation-delay: 6s; }
+        .b4 { --y: 55vh; animation-duration: 18s; animation-delay: 1s; }
+        .b5 { --y: 70vh; animation-duration: 17s; animation-delay: 9s; }
+        .b6 { --y: 15vh; animation-duration: 15s; animation-delay: 12s; }
+
+        .header-banner {
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #5a0090, #3d0066);
+            border: 1px solid rgba(216, 180, 254, 0.4);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+        .crowns { font-size: 1.4rem; margin-bottom: 10px; letter-spacing: 15px; }
+        .header-banner h1 {
+            font-size: 3.8em;
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-shadow: 0 0 20px #fff, 0 0 40px #c084fc;
+            margin-bottom: 8px;
+        }
+        .subtitle { font-size: 1rem; letter-spacing: 4px; color: #e9d5ff; }
+
+        .welcome {
+            text-align: center;
+            margin: 25px auto 40px;
+            max-width: 700px;
+            color: #f3e8ff;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            margin: 20px 0 30px;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 15px #c084fc;
+            position: relative;
+            z-index: 10;
         }
 
         .gallery {
@@ -34,413 +113,1449 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 20px;
-            margin: 20px;
+            max-width: 1900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
         }
 
         .gallery-item {
+            background: rgba(50, 0, 90, 0.7);
+            border: 1px solid rgba(192, 132, 252, 0.4);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
             align-items: center;
-            border: 2px solid #00008B; /* Albastru închis */
-            padding: 10px;
-            background-color: rgba(0, 0, 139, 0.8); /* Albastru închis transparent */
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(30, 144, 255, 0.7); /* Glow albastru */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: calc(50% - 20px);
+            max-width: 850px;
         }
-
         .gallery-item:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(30, 144, 255, 1); /* Glow albastru mai intens */
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.5);
         }
-
         .gallery-item img {
-            width: 100%px;
-            height: 100%px;
-            border-radius: 10px;
-            transition: opacity 0.5s ease;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            max-height: 500px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            display: block;
         }
-
         .gallery-item img:hover {
-            opacity: 0.8;
+            opacity: 0.85;
         }
-
-        .name {
+        .gallery-item .name {
+            color: #f3e8ff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        .gallery-item .price {
+            color: #d8b4fe;
+            font-weight: bold;
+            text-align: center;
             margin-top: 5px;
-            color: #1E90FF; /* Albastru deschis */
-            font-weight: bold;
-            font-size: 1.1em;
-            text-shadow: 0 0 5px rgba(30, 144, 255, 0.7); /* Glow albastru */
         }
 
-        .price {
-            margin-top: 10px;
-            color: #1E90FF; /* Albastru deschis */
-            font-weight: bold;
-            font-size: 1.2em;
-            text-shadow: 0 0 5px rgba(30, 144, 255, 0.7); /* Glow albastru */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
+            text-shadow: 0 0 10px #fff;
         }
 
-        @keyframes textGlow {
-            0% { text-shadow: 0 0 5px rgba(30, 144, 255, 0.5); }
-            50% { text-shadow: 0 0 15px rgba(30, 144, 255, 1); }
-            100% { text-shadow: 0 0 5px rgba(30, 144, 255, 0.5); }
+        @media (max-width: 900px) {
+            .header-banner h1 { font-size: 2.4em; letter-spacing: 4px; }
+            .gallery-item { width: 100%; }
+            .butterfly { font-size: 1.8rem; }
         }
     </style>
 </head>
-<h1>Galerie  Baground❤️ Players</h1>
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/BZNMWdbv/image.png" alt="pcbackgif1.gif"><div class="name">Inner 01</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/yYch1tY9/image-1.png" alt="pcbackgif2.gif"><div class="name">Outer 01</div><div class="price">Price: 400 xats</div></div><div
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/ZYg5MwCD/52.png" alt="pcbackgif1.gif"><div class="name">Inner 02</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/d1hLhphr/522.png" alt="pcbackgif2.gif"><div class="name">Outer 02</div><div class="price">Price: 400 xats</div></div><div
-																																					  
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/J7Kh51Lm/51.png" alt="pcbackgif1.gif"><div class="name">Inner 03</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/528dp3Cv/511.png" alt="pcbackgif2.gif"><div class="name">Outer 03</div><div class="price">Price: 400 xats</div></div><div																																					  
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/FsJxJCMy/50chat.png" alt="pcbackgif1.gif"><div class="name">Inner 04</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/7ZZ0nBct/50fondos.png" alt="pcbackgif2.gif"><div class="name">Outer 04</div><div class="price">Price: 400 xats</div></div><div																																					  
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/cC3862v6/47.png" alt="pcbackgif1.gif"><div class="name">Inner 05</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/vBFybKw0/471.png" alt="pcbackgif2.gif"><div class="name">Outer 05</div><div class="price">Price: 400 xats</div></div><div																			<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/ydzLqcz0/49.png" alt="pcbackgif1.gif"><div class="name">Inner 06</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/nzR9KfTM/492.png" alt="pcbackgif2.gif"><div class="name">Outer 06</div><div class="price">Price: 400 xats</div></div><div																				  
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/dtDpjRQ0/43.png" alt="pcbackgif1.gif"><div class="name">Inner 07</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/CLFD3JnF/431.png" alt="pcbackgif2.gif"><div class="name">Outer 07</div><div class="price">Price: 400 xats</div></div><div																				  	
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/hj0KMqfH/4.png" alt="pcbackgif1.gif"><div class="name">Inner 08</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/zBxwwCB1/357781314-197092533337321-9071262026817488524-n.jpg" alt="pcbackgif2.gif"><div class="name">Outer 08</div><div class="price">Price: 400 xats</div></div><div	
-	
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/SNqGBYv5/monika-chat.png" alt="pcbackgif1.gif"><div class="name">Inner 09</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/jjXTh7Bb/monika-radio.png" alt="pcbackgif2.gif"><div class="name">Outer 09</div><div class="price">Price: 400 xats</div></div><div		
-	
-	
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/nLt7DyfW/tsat-abadromes.png" alt="pcbackgif1.gif"><div class="name">Inner 10</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Kvx8tm1B/image.png" alt="pcbackgif2.gif"><div class="name">Outer 10</div><div class="price">Price: 400 xats</div></div><div	
-	
-<div class="gallery-item"><img src="https://i.postimg.cc/Hs80f4YT/image.png" alt="pcbackgif1.gif"><div class="name">Inner 11</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/VsxhcYHp/2.png" alt="pcbackgif2.gif"><div class="name">Outer 11</div><div class="price">Price: 400 xats</div></div><div		
-
-<div class="gallery-item"><img src="https://i.postimg.cc/8PF3t0j4/MF.png" alt="pcbackgif1.gif"><div class="name">Inner 12</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/zDQ2bF0g/MF-MARE.png" alt="pcbackgif2.gif"><div class="name">Outer 12</div><div class="price">Price: 400 xats</div></div><div		
-	
-<div class="gallery-item"><img src="https://i.postimg.cc/XJR2hVZg/Z1-Background-MIC.png" alt="pcbackgif1.gif"><div class="name">Inner 13</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/JnZ3sjnb/Z1-Background.png" alt="pcbackgif2.gif"><div class="name">Outer 13</div><div class="price">Price: 400 xats</div></div><div	
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Y9L7YCKN/D-P-P2.png" alt="pcbackgif1.gif"><div class="name">Inner 14</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/KzDN9n2m/D-P-P2-MARE.png" alt="pcbackgif2.gif"><div class="name">Outer 14</div><div class="price">Price: 400 xats</div></div><div
-<div class="gallery-item"><img src="https://i.postimg.cc/KYf6JkLP/Dsp-Mov.png" alt="pcbackgif1.gif"><div class="name">Inner 15</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/vZfggM9F/91114362-565357444396302-3986452639712804864-o.png" alt="pcbackgif2.gif"><div class="name">Outer 15</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Zqk22F1N/DSP1-Pc-Back.png" alt="pcbackgif1.gif"><div class="name">Inner 16</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/wMtk9nNj/DSP1-Pc-Back-mare.png" alt="pcbackgif2.gif"><div class="name">Outer 16</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/VL9FmxZD/dsp4.png" alt="pcbackgif1.gif"><div class="name">Inner 17</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/W1WYPRtx/dsp5.png" alt="pcbackgif2.gif"><div class="name">Outer 17</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/VLNPcm1X/TSAT.png" alt="pcbackgif1.gif"><div class="name">Inner 18</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/NjrVg0n2/image.png" alt="pcbackgif2.gif"><div class="name">Outer 18</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/VNWK60Wv/Cumplea-os10.png" alt="pcbackgif1.gif"><div class="name">Inner 19</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/vH42zBb2/image.png" alt="pcbackgif2.gif"><div class="name">Outer 19</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/br3R0VkZ/tsat-anadromes.png" alt="pcbackgif1.gif"><div class="name">Inner 20</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/bYxYYc9y/pisw-ana.png" alt="pcbackgif2.gif"><div class="name">Outer 20</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/ry35vSqY/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 21</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/sgyw1tvh/C-Users-xristinakii-Desktop-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 21</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/XqHsn02p/fleva.png" alt="pcbackgif1.gif"><div class="name">Inner 22</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/dQpdc16G/pisw-fleva.png"><div class="name">Outer 22</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/ZKKhCDDL/sebj.png" alt="pcbackgif1.gif"><div class="name">Inner 23</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/vm5KPWNB/pisw-fleva.png" alt="pcbackgif2.gif"><div class="name">Outer 23</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/RZp7HfFN/Recopilacion-Barras.png" alt="pcbackgif1.gif"><div class="name">Inner 24</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/5tqfr5CJ/24PISW.png" alt="pcbackgif2.gif"><div class="name">Outer 24</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/tC9z69XT/Plantillas-Navidenas2017.png" alt="pcbackgif1.gif"><div class="name">Inner 25</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/5ygLgFxF/bgjefa.png" alt="pcbackgif2.gif"><div class="name">Outer 25</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/RZp7HfFN/Recopilacion-Barras.png" alt="pcbackgif1.gif"><div class="name">Inner 26</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/HLK9f5Dv/pisw-sofi.png" alt="pcbackgif2.gif"><div class="name">Outer 26</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/y608Qk4z/92874456-573198546945525-665962124085821440-n.png" alt="pcbackgif1.gif"><div class="name">Inner 27</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/fLnhmfbS/C-Users-xristinakii-Desktop.png" alt="pcbackgif2.gif"><div class="name">Outer 27</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/XvmFCbvL/RADIO-MAIK.png" alt="pcbackgif1.gif"><div class="name">Inner 28</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/rFfD4kn4/maik-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 28</div><div class="price">Price: 400 xats</div></div><div
-<div class="gallery-item"><img src="https://i.postimg.cc/9fx9JbS0/406419034-268282226218351-4926934828891738655-n.png" alt="pcbackgif1.gif"><div class="name">Inner 29</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/WpZDks2h/406481317-268282256218348-8253065433935326935-n.png" alt="pcbackgif2.gif"><div class="name">Outer 29</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/4yHFJmtv/33-3png.png" alt="pcbackgif1.gif"><div class="name">Inner 30</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/B6p1Xg54/33.png" alt="pcbackgif2.gif"><div class="name">Outer 30</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/2SkDcQs3/chat.png" alt="pcbackgif1.gif"><div class="name">Inner 31</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/44Q28Dsb/34.png" alt="pcbackgif2.gif"><div class="name">Outer 31</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/xCDtpDSC/tsat-sofi.png" alt="pcbackgif1.gif"><div class="name">Inner 32</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/htYCxQyV/sofi-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 32</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Fs8f8wWM/tsat-sevi.png" alt="pcbackgif1.gif"><div class="name">Inner 33</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/KvzqJ3w9/image.png" alt="pcbackgif2.gif"><div class="name">Outer 33</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/xCnFTDpZ/fleva-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 34</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/W4H6xRLr/fleva.png" alt="pcbackgif2.gif"><div class="name">Outer 34</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/kMTPyp7K/Plantilla-Aire-Fresco.png" alt="pcbackgif1.gif"><div class="name">Inner 35</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/XYGZW5s1/Bg-Aire-Fresco.png" alt="pcbackgif2.gif"><div class="name">Outer 35</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/3wqhLHJ6/26874563297-54bd7b8632-o.png" alt="pcbackgif1.gif"><div class="name">Inner 36</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/26NcjHHy/26874560777-9b806882b1-o.png" alt="pcbackgif2.gif"><div class="name">Outer 36</div><div class="price">Price: 400 xats</div></div><div
-<div class="gallery-item"><img src="https://i.postimg.cc/GtbQSR1R/43309016800-cdcb38e89b-o.png" alt="pcbackgif1.gif"><div class="name">Inner 37</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Hxz5n7fG/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 37</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/66R4H7N1/image.png" alt="pcbackgif1.gif"><div class="name">Inner 38</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/nrHxYwxx/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 38</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/VvdRTnXh/C-Users-xristinakii-Desktop-tsat-aksa.png" alt="pcbackgif1.gif"><div class="name">Inner 39</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/7hd9VYt0/C-Users-xristinakii-Desktop-radio-aksa.png" alt="pcbackgif2.gif"><div class="name">Outer 39</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/BbcLrMT2/53108876608-26f0ff62af-o.png" alt="pcbackgif1.gif"><div class="name">Inner 40</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/597ZvvZ2/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 40</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/9XkbYdwJ/tsat-sevi.png" alt="pcbackgif1.gif"><div class="name">Inner 41</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/gjyB7rZg/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 41</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/xjJh249v/fleva-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 42</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/prHD3r21/fleva-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 42</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/JhPh0PdC/C-Users-xristinakii-Desktop-tsat-valentine.png" alt="pcbackgif1.gif"><div class="name">Inner 43</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/8kBTzyFK/C-Users-xristinakii-Desktop-valentine-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 43</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/c423yphb/tsat-valentine.png" alt="pcbackgif1.gif"><div class="name">Inner 44</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/3NC3SDLh/valentine-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 44</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/3xVCyGqF/blue-inimi-fata-gri.png" alt="pcbackgif1.gif"><div class="name">Inner 45</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/R0vCLs2S/5555.png" alt="pcbackgif2.gif"><div class="name">Outer 45</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/QM9gMSHQ/Xat-Inner.png" alt="pcbackgif1.gif"><div class="name">Inner 46</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/W4NLLFzc/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 46</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/25ZXnq31/TSAT.png" alt="pcbackgif1.gif"><div class="name">Inner 47</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/zGWnjTSY/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 47</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/hvJSS5J6/92874456-573198546945525-665962124085821440-n-1.png" alt="pcbackgif1.gif"><div class="name">Inner 48</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/P511X6YC/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik-1.png" alt="pcbackgif2.gif"><div class="name">Outer 48</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/nrsR2Chj/new-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 49</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/qMVSwx2p/new.png" alt="pcbackgif2.gif"><div class="name">Outer 49</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/RZgw83BF/eede.png" alt="pcbackgif1.gif"><div class="name">Inner 50</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/qM5k50Fr/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 50</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/prVcFqgZ/Plantilla3.png" alt="pcbackgif1.gif"><div class="name">Inner 51</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/7YfmrGDf/76.png" alt="pcbackgif2.gif"><div class="name">Outer 51</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Qt7KdKxs/106477842-629171401348239-687458505559123616-n.png" alt="pcbackgif1.gif"><div class="name">Inner 52</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/NGpBrf9w/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 52</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/mgtwN3vj/92874456-573198546945525-665962124085821440-n.png" alt="pcbackgif1.gif"><div class="name">Inner 53</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/gJNXTQRZ/1111.png" alt="pcbackgif2.gif"><div class="name">Outer 53</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/MHQBGPVv/tsatneww.png" alt="pcbackgif1.gif"><div class="name">Inner 54</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/8c2dPxC0/neo-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 54</div><div class="price">Price: 400 xats</div></div><div
-<div class="gallery-item"><img src="https://i.postimg.cc/QtwMgVfZ/dsp2.png" alt="pcbackgif1.gif"><div class="name">Inner 55</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/43RbPNFt/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 55</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/vHq2JDXT/newwww-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 56</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/D0ykcHfM/neww.png" alt="pcbackgif2.gif"><div class="name">Outer 56</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/0Q2Yf0mN/C-Users-xristinakii-Desktop-57.png" alt="pcbackgif1.gif"><div class="name">Inner 57</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/mgByk4DM/C-Users-xristinakii-Desktop-57-1.png" alt="pcbackgif2.gif"><div class="name">Outer 57</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/y6MQy2fp/58.png" alt="pcbackgif1.gif"><div class="name">Inner 58</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/dVHG4ysQ/58-1.png" alt="pcbackgif2.gif"><div class="name">Outer 58</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/pd1bWq2N/59.png" alt="pcbackgif1.gif"><div class="name">Inner 59</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/bN6RFMLj/59-1.png" alt="pcbackgif2.gif"><div class="name">Outer 59</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/G3kJr6pD/58.png" alt="pcbackgif1.gif"><div class="name">Inner 60</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/76XHnxV7/60.png" alt="pcbackgif2.gif"><div class="name">Outer 60</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/hvRhcnGB/C-Users-xristinakii-Desktop-tsat-61.png" alt="pcbackgif1.gif"><div class="name">Inner 61</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/SsD50Bpx/61.png" alt="pcbackgif2.gif"><div class="name">Outer 60</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Y2PwdCGz/dsp2.png" alt="pcbackgif1.gif"><div class="name">Inner 62</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/bNGqPtc5/separator-nou.png" alt="pcbackgif2.gif"><div class="name">Outer 62</div><div class="price">Price: 400 xats</div></div><div
-<div class="gallery-item"><img src="https://i.postimg.cc/9M0d6xSr/Teken-Plantilla-Editable.png" alt="pcbackgif1.gif"><div class="name">Inner 63</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Y2NFtdS6/62.png" alt="pcbackgif2.gif"><div class="name">Outer 63</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/mDDSqmxk/C-Users-xristinakii-Desktop-60-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 64</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/zB48HP8R/separator-nou.png" alt="pcbackgif2.gif"><div class="name">Outer 64</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/bv2Tg19m/tsat-aksa.png" alt="pcbackgif1.gif"><div class="name">Inner 65</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/wjzggk7m/52990037354-9bfe1253b4-o.png" alt="pcbackgif2.gif"><div class="name">Outer 65</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/FsS5MkCm/50064100761-bd96515673-o.png" alt="pcbackgif1.gif"><div class="name">Inner 66</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/YCSVp4bh/33533414552-c626b8e85c-o.png" alt="pcbackgif2.gif"><div class="name">Outer 66</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/9QVhRhNz/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 67</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/MKm0w7CN/smile.png" alt="pcbackgif2.gif"><div class="name">Outer 67</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/prwP15ZB/tsat-aksa.png" alt="pcbackgif1.gif"><div class="name">Inner 68</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/P5LR5FdN/radio-aksa.png" alt="pcbackgif2.gif"><div class="name">Outer 68</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/5NxsRfdN/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 69</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/hjDJqZSx/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 69</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/y8LsVfNz/92874456-573198546945525-665962124085821440-n.png" alt="pcbackgif1.gif"><div class="name">Inner 70</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/XvTMJtSt/70.png" alt="pcbackgif2.gif"><div class="name">Outer 70</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/P5Z2xR1f/9e314f819e1b419881bbd97ab5219ce5.png" alt="pcbackgif1.gif"><div class="name">Inner 71</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/htktBpBq/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 71</div><div class="price">Price: 400 xats</div></div><div
-<div class="gallery-item"><img src="https://i.postimg.cc/8cpgcMct/16609028319-18a2cac7e4-o.png" alt="pcbackgif1.gif"><div class="name">Inner 72</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/sXJbkxmS/33533414552-c626b8e85c-o.png" alt="pcbackgif2.gif"><div class="name">Outer 72</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/NFZN8FWX/chat.png" alt="pcbackgif1.gif"><div class="name">Inner 73</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/0NNBqTdb/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 73</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/VL14SZn9/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 74</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Y9v2zxFb/fondo.png" alt="pcbackgif2.gif"><div class="name">Outer 74</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/XvVD1r31/aa.png" alt="pcbackgif1.gif"><div class="name">Inner 75</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/NfRcWrqQ/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 75</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/br71kf1t/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 76</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Gtyycg6h/fondo.png" alt="pcbackgif2.gif"><div class="name">Outer 76</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/ZnpFqydw/1.png" alt="pcbackgif1.gif"><div class="name">Inner 77</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/c1pFNdnD/chris11.png" alt="pcbackgif2.gif"><div class="name">Outer 77</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/yxdVVNGM/cleantemplate22.png" alt="pcbackgif1.gif"><div class="name">Inner 78</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/4NgDbyws/separator-2.png" alt="pcbackgif2.gif"><div class="name">Outer 78</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/WpZFJ8WL/newwww-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 79</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/XNtPsjkB/pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 79</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/tJzzLCN3/80-chat.png" alt="pcbackgif1.gif"><div class="name">Inner 80</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/g0Pn6qW0/80-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 80</div><div class="price">Price: 400 xats</div></div><div
-<div
-
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/QdtrNWTF/AEh-Nw-G0r-ENM6.png" alt="pcbackgif1.gif"><div class="name">Inner 81</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/NFfd8RYT/ft4oa-Hueh-HT0.png" alt="pcbackgif2.gif"><div class="name">Outer 81</div><div class="price">Price: 400 xats</div></div><div
-
-
-<div class="gallery-item"><img src="https://i.postimg.cc/TP3X5NSp/tsat-rempe.png" alt="pcbackgif1.gif"><div class="name">Inner 82</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/m2KcwCRL/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 82</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/wT5bfzN8/fleva-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 83</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/d1vh98cK/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 83</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Fsv7B8gt/fleva-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 84</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/J7P9fBj1/84.png" alt="pcbackgif2.gif"><div class="name">Outer 84</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/NFKLyzxX/tsat-maik.png" alt="pcbackgif1.gif"><div class="name">Inner 85</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/G2HsYtL9/image.png" alt="pcbackgif2.gif"><div class="name">Outer 85</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/h4CDYmF5/C-Users-user-Desktop-haloo-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 86</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Qd7jVnF2/C-Users-user-Desktop-haloowen.png" alt="pcbackgif2.gif"><div class="name">Outer 86</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/tJcRWwQF/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 87</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/4dZgcZYD/halo2.png" alt="pcbackgif2.gif"><div class="name">Outer 87</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/HxMBhBxq/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 88</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/XJ55wv7W/genethlia.png" alt="pcbackgif2.gif"><div class="name">Outer 88</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/hGw8vGTT/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 89</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/ZnmdvvRB/image.png" alt="pcbackgif2.gif"><div class="name">Outer 89</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/fTwyj8C7/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 90</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Fs8tsRYf/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 90</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/cCWLSnxN/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 91</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/s2ZjGc1r/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 91</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/2jnkRY7T/new-ana-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 92</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/ncQvtCwg/new-ana.png" alt="pcbackgif2.gif"><div class="name">Outer 92</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Wzsjhwb6/christmas-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 93</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/j5bYF4N0/christmas.png" alt="pcbackgif2.gif"><div class="name">Outer 93</div><div class="price">Price: 400 xats</div></div><div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/26jxcMnF/Navidad2018.png" alt="pcbackgif1.gif"><div class="name">Inner 94</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/9XDq1CvF/christmas.png" alt="pcbackgif2.gif"><div class="name">Outer 94</div><div class="price">Price: 400 xats</div></div><div
-<div
- 
-<div class="gallery-item"><img src="https://i.postimg.cc/W3XMx3Tj/92874456-573198546945525-665962124085821440-n.png" alt="pcbackgif1.gif"><div class="name">Inner 95</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/QNgt8PT9/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 95</div><div class="price">Price: 400 xats</div></div><div
-<div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/Kcwdy4c8/blue-inimi-fata-gri.png" alt="pcbackgif1.gif"><div class="name">Inner 96</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/4xTqmM9C/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="pcbackgif2.gif"><div class="name">Outer 96</div><div class="price">Price: 400 xats</div></div><div
-<div
- 
-<div class="gallery-item"><img src="https://i.postimg.cc/pd2cVQj8/ttt.png" alt="pcbackgif1.gif"><div class="name">Inner 97</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/XNyRz8k7/pasxa-pisw.png" alt="pcbackgif2.gif"><div class="name">Outer 97</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/J4s99WVX/TSAT.png" alt="pcbackgif1.gif"><div class="name">Inner 98</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/mk7BWxKB/PISV-LOVE.png" alt="pcbackgif2.gif"><div class="name">Outer 98</div><div class="price">Price: 400 xats</div></div><div
-<div
- 
-<div class="gallery-item"><img src="https://i.postimg.cc/hvjB5zcW/chat-deiah.png" alt="pcbackgif1.gif"><div class="name">Inner 99</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/mkFdkBS1/deiah.png" alt="pcbackgif2.gif"><div class="name">Outer 99</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/rmQPHq8v/marbellatsat.png" alt="pcbackgif1.gif"><div class="name">Inner 100</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/7YvWQtDP/Marbella-y-Derek.png" alt="pcbackgif2.gif"><div class="name">Outer 100</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/SN2mcvdy/1.png" alt="pcbackgif1.gif"><div class="name">Inner 101</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Z5JZX5Zq/chris11.png" alt="pcbackgif2.gif"><div class="name">Outer 101</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/MK5K6Q9B/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 102</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/3x06SM0w/flevapisw.png" alt="pcbackgif2.gif"><div class="name">Outer 102</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/0QZPkgfs/TSAT-GIA-GKALERY.png" alt="pcbackgif1.gif"><div class="name">Inner 103</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/brHCc8Hx/radio-aksa.png" alt="pcbackgif2.gif"><div class="name">Outer 103</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/cCq8sFW7/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 104</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/4NQhgvSz/pisw-smile.png"><div class="name">Outer 104</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/fWYT0VDM/tsat-eterno.png" alt="pcbackgif1.gif"><div class="name">Inner 105</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/vT0K67mP/70.png"><div class="name">Outer 105</div><div class="price">Price: 400 xats</div></div><div
-<div
-
-<div class="gallery-item"><img src="https://i.postimg.cc/k5jdhHPM/tsatneww.png" alt="pcbackgif1.gif"><div class="name">Inner 106</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/PJY9h39w/neo-pisw.png"><div class="name">Outer 106</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/W4HgcQBq/92874456-573198546945525-665962124085821440-n.png" alt="pcbackgif1.gif"><div class="name">Inner 107</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/tCvXkpW6/70.png"><div class="name">Outer 107</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/BvxR1Pn2/TSAT-ANA.png" alt="pcbackgif1.gif"><div class="name">Inner 108</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/59kqvgLG/ANA-PISW.png"><div class="name">Outer 108</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/2yBqnQfR/tsattt.png" alt="pcbackgif1.gif"><div class="name">Inner 109</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/NGybdZsY/image.png"><div class="name">Outer 109</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div
-<div class="gallery-item"><img src="https://i.postimg.cc/28qjbjTz/C-Users-xrist-Desktop-tsat-rempe.png" alt="pcbackgif1.gif"><div class="name">Inner 110</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Bn0vr9c4/rempet-pisw.png"><div class="name">Outer 110</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																														
-<div class="gallery-item"><img src="https://i.postimg.cc/pX6dd5HV/105tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 111</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/Tw0dvp06/105.png"><div class="name">Outer 111</div><div class="price">Price: 400 xats</div></div><div
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/4xpnF4DJ/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 112</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/WbNvPNqN/pisw-smile.png"><div class="name">Outer 112</div><div class="price">Price: 400 xats</div></div><div
-<div
-
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/fLy3v8mY/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 113</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/SjFJkq5G/blac-fondo.png"><div class="name">Outer 113</div><div class="price">Price: 400 xats</div></div><div
-<div
-
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/R0B6CMgM/taximia.png" alt="pcbackgif1.gif"><div class="name">Inner 114</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/FKVf7260/pisw.png"><div class="name">Outer 114</div><div class="price">Price: 400 xats</div></div><div
-<div
-																																																																																				  
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/TP9GGMGx/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 115</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/2yqf41Wj/psixoula.png"><div class="name">Outer 115</div><div class="price">Price: 400 xats</div></div><div
-<div
-																																																																																															  
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/VNmL3Z3Q/51-2.png" alt="pcbackgif1.gif"><div class="name">Inner 116</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/QxfbBvJy/image.png"><div class="name">Outer 116</div><div class="price">Price: 400 xats</div></div><div
-<div
-<div				
-<div class="gallery-item"><img src="https://i.ibb.co/1GyrhmPv/0utv1o-V80vvt.png" alt="pcbackgif1.gif"><div class="name">Inner 117</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.ibb.co/LX97G3rF/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png"><div class="name">Outer 117</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																																																																																																													
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/FFc5BjNV/tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 118</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/QxQDHczY/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png"><div class="name">Outer 118</div><div class="price">Price: 400 xats</div></div><div
-<div	
-
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/qMPvhN6N/tsat-nkalery.png" alt="pcbackgif1.gif"><div class="name">Inner 119</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/j53ss2r7/gkalery.png"><div class="name">Outer 119</div><div class="price">Price: 400 xats</div></div><div
-<div		
-
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/cCyJnfLf/tsat-anadromes.png" alt="pcbackgif1.gif"><div class="name">Inner 120</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/MKZSr94N/anadromes-pisw.png"><div class="name">Outer 120</div><div class="price">Price: 400 xats</div></div><div
-<div		
-<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/JnYbkGBZ/150tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 121</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/PqGVCFks/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png"><div class="name">Outer 121</div><div class="price">Price: 400 xats</div></div><div
-<div		
-
-	<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/qqRBdjS1/tsat-50-2.png" alt="pcbackgif1.gif"><div class="name">Inner 122</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/0Ns8N8h8/50.png"><div class="name">Outer 122</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																																							  
- <div class="container">	
-
- </div>
- 
-	<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/qqLxjF1t/tsat-xristoygenna.png" alt="pcbackgif1.gif"><div class="name">Inner 123</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/GmNJ7Gxz/xristoygenna-pisw.png"><div class="name">Outer 123</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																																							  
- <div class="container">	
-
- </div>
-  	<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/FzHrQr7B/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="pcbackgif1.gif"><div class="name">Inner 124</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/HkypmPkc/rempe.png"><div class="name">Outer 124</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																																							  
- <div class="container">	
-
- </div> 
-
- </div>
-  	<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/7ZWMFLtf/TSAT-FLEVA.png" alt="pcbackgif1.gif"><div class="name">Inner 125</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/rmS1RNVY/FLEVA.png"><div class="name">Outer 125</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																																							  
- <div class="container">	
-
- </div> 
-
-<div class="container">	
-
- </div> 
-
- </div>
-  	<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/y8DvYGGX/zeygari-tsat.png" alt="pcbackgif1.gif"><div class="name">Inner 126</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/267xKNqy/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png"><div class="name">Outer 126</div><div class="price">Price: 400 xats</div></div><div
-<div																																																																															
-<div class="container">	
-
- </div> 
-
- </div>
-  	<div				
-<div class="gallery-item"><img src="https://i.postimg.cc/DzKdKDWk/tsat-ch.png" alt="pcbackgif1.gif"><div class="name">Inner 127</div><div class="price">Price: 400 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/fWgcbk35/ch.png"><div class="name">Outer 127</div><div class="price">Price: 400 xats</div></div><div
-<div								
-
-
-
-
-
-
-
-
-
-
-																																																																																																	
- <div class="container">	
-
- </div> 
-
-
-
-	
-</head>
 <body>
+    <div class="glitter" id="glitter"></div>
 
-<h1>Galerie  ❤️ Players</h1>
- </div>
-</div>	
+    <div class="butterfly b1">🦋</div>
+    <div class="butterfly b2">🦋</div>
+    <div class="butterfly b3">🦋</div>
+    <div class="butterfly b4">🦋</div>
+    <div class="butterfly b5">🦋</div>
+    <div class="butterfly b6">🦋</div>
 
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/nrhfr7NT/1.gif" alt="pcbackgif1.gif"><div class="name"> 01</div><div class="price">Price:1500 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/yY5GHFds/3.gif" alt="pcbackgif2.gif"><div class="name"> 02</div><div class="price">Price: 1500 xats</div></div><div
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/QNSrwXzs/33.gif" alt="pcbackgif1.gif"><div class="name"> 03</div><div class="price">Price: 1500 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/ZRN60bWM/anigif.gif" alt="pcbackgif2.gif"><div class="name"> 04</div><div class="price">Price: 1500 xats</div></div><div
+    <div class="header-banner">
+        <div class="crowns">👑 ✨ 👑</div>
+        <h1>CHRISTINA</h1>
+        <div class="subtitle">♡ MY PURPLE WORLD ♡</div>
+    </div>
 
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/Y9vyMrvP/55.gif" alt="pcbackgif1.gif"><div class="name"> 05</div><div class="price">Price: 1500 xats</div></div><div class="gallery-item"><img src="https://i.postimg.cc/PrHR9RR8/anigif.gif" alt="pcbackgif2.gif"><div class="name"> 06</div><div class="price">Price: 1500 xats</div></div><div
-<div id="pcback-gallery" class="gallery"><div class="gallery-item"><img src="https://i.postimg.cc/mkVRXyFW/777.gif"><div class="name"> 07</div><div class="price">Price: 1500 xats</div></div><div 
+    <div class="welcome">
+        Καλώς ήρθες στη συλλογή μου! ✨<br>
+        Διάλεξε το πακέτο που σου αρέσει.
+    </div>
 
- </script>
+    <div class="section-title">✦ ΤΑ ΜΟΝΤΕΛΑ ΜΟΥ ✦</div>
+
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/BZNMWdbv/image.png" alt="Inner 01">
+            <div class="name">Inner 01</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/yYch1tY9/image-1.png" alt="Outer 01">
+            <div class="name">Outer 01</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ZYg5MwCD/52.png" alt="Inner 02">
+            <div class="name">Inner 02</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/d1hLhphr/522.png" alt="Outer 02">
+            <div class="name">Outer 02</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/J7Kh51Lm/51.png" alt="Inner 03">
+            <div class="name">Inner 03</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/528dp3Cv/511.png" alt="Outer 03">
+            <div class="name">Outer 03</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/FsJxJCMy/50chat.png" alt="Inner 04">
+            <div class="name">Inner 04</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/7ZZ0nBct/50fondos.png" alt="Outer 04">
+            <div class="name">Outer 04</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/cC3862v6/47.png" alt="Inner 05">
+            <div class="name">Inner 05</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/vBFybKw0/471.png" alt="Outer 05">
+            <div class="name">Outer 05</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ydzLqcz0/49.png" alt="Inner 06">
+            <div class="name">Inner 06</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/nzR9KfTM/492.png" alt="Outer 06">
+            <div class="name">Outer 06</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/dtDpjRQ0/43.png" alt="Inner 07">
+            <div class="name">Inner 07</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/CLFD3JnF/431.png" alt="Outer 07">
+            <div class="name">Outer 07</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/hj0KMqfH/4.png" alt="Inner 08">
+            <div class="name">Inner 08</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/zBxwwCB1/357781314-197092533337321-9071262026817488524-n.jpg" alt="Outer 08">
+            <div class="name">Outer 08</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/SNqGBYv5/monika-chat.png" alt="Inner 09">
+            <div class="name">Inner 09</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/jjXTh7Bb/monika-radio.png" alt="Outer 09">
+            <div class="name">Outer 09</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/nLt7DyfW/tsat-abadromes.png" alt="Inner 10">
+            <div class="name">Inner 10</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Kvx8tm1B/image.png" alt="Outer 10">
+            <div class="name">Outer 10</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Hs80f4YT/image.png" alt="Inner 11">
+            <div class="name">Inner 11</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VsxhcYHp/2.png" alt="Outer 11">
+            <div class="name">Outer 11</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/8PF3t0j4/MF.png" alt="Inner 12">
+            <div class="name">Inner 12</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/zDQ2bF0g/MF-MARE.png" alt="Outer 12">
+            <div class="name">Outer 12</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XJR2hVZg/Z1-Background-MIC.png" alt="Inner 13">
+            <div class="name">Inner 13</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/JnZ3sjnb/Z1-Background.png" alt="Outer 13">
+            <div class="name">Outer 13</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Y9L7YCKN/D-P-P2.png" alt="Inner 14">
+            <div class="name">Inner 14</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/KzDN9n2m/D-P-P2-MARE.png" alt="Outer 14">
+            <div class="name">Outer 14</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/KYf6JkLP/Dsp-Mov.png" alt="Inner 15">
+            <div class="name">Inner 15</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/vZfggM9F/91114362-565357444396302-3986452639712804864-o.png" alt="Outer 15">
+            <div class="name">Outer 15</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Zqk22F1N/DSP1-Pc-Back.png" alt="Inner 16">
+            <div class="name">Inner 16</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/wMtk9nNj/DSP1-Pc-Back-mare.png" alt="Outer 16">
+            <div class="name">Outer 16</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VL9FmxZD/dsp4.png" alt="Inner 17">
+            <div class="name">Inner 17</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/W1WYPRtx/dsp5.png" alt="Outer 17">
+            <div class="name">Outer 17</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VLNPcm1X/TSAT.png" alt="Inner 18">
+            <div class="name">Inner 18</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NjrVg0n2/image.png" alt="Outer 18">
+            <div class="name">Outer 18</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VNWK60Wv/Cumplea-os10.png" alt="Inner 19">
+            <div class="name">Inner 19</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/vH42zBb2/image.png" alt="Outer 19">
+            <div class="name">Outer 19</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/br3R0VkZ/tsat-anadromes.png" alt="Inner 20">
+            <div class="name">Inner 20</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/bYxYYc9y/pisw-ana.png" alt="Outer 20">
+            <div class="name">Outer 20</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ry35vSqY/tsat.png" alt="Inner 21">
+            <div class="name">Inner 21</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/sgyw1tvh/C-Users-xristinakii-Desktop-pisw.png" alt="Outer 21">
+            <div class="name">Outer 21</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XqHsn02p/fleva.png" alt="Inner 22">
+            <div class="name">Inner 22</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/dQpdc16G/pisw-fleva.png" alt="Outer 22">
+            <div class="name">Outer 22</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ZKKhCDDL/sebj.png" alt="Inner 23">
+            <div class="name">Inner 23</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/vm5KPWNB/pisw-fleva.png" alt="Outer 23">
+            <div class="name">Outer 23</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/RZp7HfFN/Recopilacion-Barras.png" alt="Inner 24">
+            <div class="name">Inner 24</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/5tqfr5CJ/24PISW.png" alt="Outer 24">
+            <div class="name">Outer 24</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/tC9z69XT/Plantillas-Navidenas2017.png" alt="Inner 25">
+            <div class="name">Inner 25</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/5ygLgFxF/bgjefa.png" alt="Outer 25">
+            <div class="name">Outer 25</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/RZp7HfFN/Recopilacion-Barras.png" alt="Inner 26">
+            <div class="name">Inner 26</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/HLK9f5Dv/pisw-sofi.png" alt="Outer 26">
+            <div class="name">Outer 26</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/y608Qk4z/92874456-573198546945525-665962124085821440-n.png" alt="Inner 27">
+            <div class="name">Inner 27</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/fLnhmfbS/C-Users-xristinakii-Desktop.png" alt="Outer 27">
+            <div class="name">Outer 27</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XvmFCbvL/RADIO-MAIK.png" alt="Inner 28">
+            <div class="name">Inner 28</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/rFfD4kn4/maik-pisw.png" alt="Outer 28">
+            <div class="name">Outer 28</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/9fx9JbS0/406419034-268282226218351-4926934828891738655-n.png" alt="Inner 29">
+            <div class="name">Inner 29</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/WpZDks2h/406481317-268282256218348-8253065433935326935-n.png" alt="Outer 29">
+            <div class="name">Outer 29</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/4yHFJmtv/33-3png.png" alt="Inner 30">
+            <div class="name">Inner 30</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/B6p1Xg54/33.png" alt="Outer 30">
+            <div class="name">Outer 30</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/2SkDcQs3/chat.png" alt="Inner 31">
+            <div class="name">Inner 31</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/44Q28Dsb/34.png" alt="Outer 31">
+            <div class="name">Outer 31</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/xCDtpDSC/tsat-sofi.png" alt="Inner 32">
+            <div class="name">Inner 32</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/htYCxQyV/sofi-pisw.png" alt="Outer 32">
+            <div class="name">Outer 32</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Fs8f8wWM/tsat-sevi.png" alt="Inner 33">
+            <div class="name">Inner 33</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/KvzqJ3w9/image.png" alt="Outer 33">
+            <div class="name">Outer 33</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/xCnFTDpZ/fleva-tsat.png" alt="Inner 34">
+            <div class="name">Inner 34</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/W4H6xRLr/fleva.png" alt="Outer 34">
+            <div class="name">Outer 34</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/kMTPyp7K/Plantilla-Aire-Fresco.png" alt="Inner 35">
+            <div class="name">Inner 35</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XYGZW5s1/Bg-Aire-Fresco.png" alt="Outer 35">
+            <div class="name">Outer 35</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/3wqhLHJ6/26874563297-54bd7b8632-o.png" alt="Inner 36">
+            <div class="name">Inner 36</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/26NcjHHy/26874560777-9b806882b1-o.png" alt="Outer 36">
+            <div class="name">Outer 36</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/GtbQSR1R/43309016800-cdcb38e89b-o.png" alt="Inner 37">
+            <div class="name">Inner 37</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Hxz5n7fG/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 37">
+            <div class="name">Outer 37</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/66R4H7N1/image.png" alt="Inner 38">
+            <div class="name">Inner 38</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/nrHxYwxx/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 38">
+            <div class="name">Outer 38</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VvdRTnXh/C-Users-xristinakii-Desktop-tsat-aksa.png" alt="Inner 39">
+            <div class="name">Inner 39</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/7hd9VYt0/C-Users-xristinakii-Desktop-radio-aksa.png" alt="Outer 39">
+            <div class="name">Outer 39</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/BbcLrMT2/53108876608-26f0ff62af-o.png" alt="Inner 40">
+            <div class="name">Inner 40</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/597ZvvZ2/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 40">
+            <div class="name">Outer 40</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/9XkbYdwJ/tsat-sevi.png" alt="Inner 41">
+            <div class="name">Inner 41</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/gjyB7rZg/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 41">
+            <div class="name">Outer 41</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/xjJh249v/fleva-tsat.png" alt="Inner 42">
+            <div class="name">Inner 42</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/prHD3r21/fleva-pisw.png" alt="Outer 42">
+            <div class="name">Outer 42</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/JhPh0PdC/C-Users-xristinakii-Desktop-tsat-valentine.png" alt="Inner 43">
+            <div class="name">Inner 43</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/8kBTzyFK/C-Users-xristinakii-Desktop-valentine-pisw.png" alt="Outer 43">
+            <div class="name">Outer 43</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/c423yphb/tsat-valentine.png" alt="Inner 44">
+            <div class="name">Inner 44</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/3NC3SDLh/valentine-pisw.png" alt="Outer 44">
+            <div class="name">Outer 44</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/3xVCyGqF/blue-inimi-fata-gri.png" alt="Inner 45">
+            <div class="name">Inner 45</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/R0vCLs2S/5555.png" alt="Outer 45">
+            <div class="name">Outer 45</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QM9gMSHQ/Xat-Inner.png" alt="Inner 46">
+            <div class="name">Inner 46</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/W4NLLFzc/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 46">
+            <div class="name">Outer 46</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/25ZXnq31/TSAT.png" alt="Inner 47">
+            <div class="name">Inner 47</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/zGWnjTSY/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 47">
+            <div class="name">Outer 47</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/hvJSS5J6/92874456-573198546945525-665962124085821440-n-1.png" alt="Inner 48">
+            <div class="name">Inner 48</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/P511X6YC/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik-1.png" alt="Outer 48">
+            <div class="name">Outer 48</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/nrsR2Chj/new-tsat.png" alt="Inner 49">
+            <div class="name">Inner 49</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/qMVSwx2p/new.png" alt="Outer 49">
+            <div class="name">Outer 49</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/RZgw83BF/eede.png" alt="Inner 50">
+            <div class="name">Inner 50</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/qM5k50Fr/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 50">
+            <div class="name">Outer 50</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/prVcFqgZ/Plantilla3.png" alt="Inner 51">
+            <div class="name">Inner 51</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/7YfmrGDf/76.png" alt="Outer 51">
+            <div class="name">Outer 51</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Qt7KdKxs/106477842-629171401348239-687458505559123616-n.png" alt="Inner 52">
+            <div class="name">Inner 52</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NGpBrf9w/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 52">
+            <div class="name">Outer 52</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/mgtwN3vj/92874456-573198546945525-665962124085821440-n.png" alt="Inner 53">
+            <div class="name">Inner 53</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/gJNXTQRZ/1111.png" alt="Outer 53">
+            <div class="name">Outer 53</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/MHQBGPVv/tsatneww.png" alt="Inner 54">
+            <div class="name">Inner 54</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/8c2dPxC0/neo-pisw.png" alt="Outer 54">
+            <div class="name">Outer 54</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QtwMgVfZ/dsp2.png" alt="Inner 55">
+            <div class="name">Inner 55</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/43RbPNFt/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 55">
+            <div class="name">Outer 55</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/vHq2JDXT/newwww-tsat.png" alt="Inner 56">
+            <div class="name">Inner 56</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/D0ykcHfM/neww.png" alt="Outer 56">
+            <div class="name">Outer 56</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/0Q2Yf0mN/C-Users-xristinakii-Desktop-57.png" alt="Inner 57">
+            <div class="name">Inner 57</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/mgByk4DM/C-Users-xristinakii-Desktop-57-1.png" alt="Outer 57">
+            <div class="name">Outer 57</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/y6MQy2fp/58.png" alt="Inner 58">
+            <div class="name">Inner 58</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/dVHG4ysQ/58-1.png" alt="Outer 58">
+            <div class="name">Outer 58</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/pd1bWq2N/59.png" alt="Inner 59">
+            <div class="name">Inner 59</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/bN6RFMLj/59-1.png" alt="Outer 59">
+            <div class="name">Outer 59</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/G3kJr6pD/58.png" alt="Inner 60">
+            <div class="name">Inner 60</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/76XHnxV7/60.png" alt="Outer 60">
+            <div class="name">Outer 60</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/hvRhcnGB/C-Users-xristinakii-Desktop-tsat-61.png" alt="Inner 61">
+            <div class="name">Inner 61</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/SsD50Bpx/61.png" alt="Outer 60">
+            <div class="name">Outer 60</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Y2PwdCGz/dsp2.png" alt="Inner 62">
+            <div class="name">Inner 62</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/bNGqPtc5/separator-nou.png" alt="Outer 62">
+            <div class="name">Outer 62</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/9M0d6xSr/Teken-Plantilla-Editable.png" alt="Inner 63">
+            <div class="name">Inner 63</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Y2NFtdS6/62.png" alt="Outer 63">
+            <div class="name">Outer 63</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/mDDSqmxk/C-Users-xristinakii-Desktop-60-tsat.png" alt="Inner 64">
+            <div class="name">Inner 64</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/zB48HP8R/separator-nou.png" alt="Outer 64">
+            <div class="name">Outer 64</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/bv2Tg19m/tsat-aksa.png" alt="Inner 65">
+            <div class="name">Inner 65</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/wjzggk7m/52990037354-9bfe1253b4-o.png" alt="Outer 65">
+            <div class="name">Outer 65</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/FsS5MkCm/50064100761-bd96515673-o.png" alt="Inner 66">
+            <div class="name">Inner 66</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/YCSVp4bh/33533414552-c626b8e85c-o.png" alt="Outer 66">
+            <div class="name">Outer 66</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/9QVhRhNz/tsat.png" alt="Inner 67">
+            <div class="name">Inner 67</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/MKm0w7CN/smile.png" alt="Outer 67">
+            <div class="name">Outer 67</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/prwP15ZB/tsat-aksa.png" alt="Inner 68">
+            <div class="name">Inner 68</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/P5LR5FdN/radio-aksa.png" alt="Outer 68">
+            <div class="name">Outer 68</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/5NxsRfdN/tsat.png" alt="Inner 69">
+            <div class="name">Inner 69</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/hjDJqZSx/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 69">
+            <div class="name">Outer 69</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/y8LsVfNz/92874456-573198546945525-665962124085821440-n.png" alt="Inner 70">
+            <div class="name">Inner 70</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XvTMJtSt/70.png" alt="Outer 70">
+            <div class="name">Outer 70</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/P5Z2xR1f/9e314f819e1b419881bbd97ab5219ce5.png" alt="Inner 71">
+            <div class="name">Inner 71</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/htktBpBq/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 71">
+            <div class="name">Outer 71</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/8cpgcMct/16609028319-18a2cac7e4-o.png" alt="Inner 72">
+            <div class="name">Inner 72</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/sXJbkxmS/33533414552-c626b8e85c-o.png" alt="Outer 72">
+            <div class="name">Outer 72</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NFZN8FWX/chat.png" alt="Inner 73">
+            <div class="name">Inner 73</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/0NNBqTdb/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 73">
+            <div class="name">Outer 73</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VL14SZn9/tsat.png" alt="Inner 74">
+            <div class="name">Inner 74</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Y9v2zxFb/fondo.png" alt="Outer 74">
+            <div class="name">Outer 74</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XvVD1r31/aa.png" alt="Inner 75">
+            <div class="name">Inner 75</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NfRcWrqQ/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 75">
+            <div class="name">Outer 75</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/br71kf1t/tsat.png" alt="Inner 76">
+            <div class="name">Inner 76</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Gtyycg6h/fondo.png" alt="Outer 76">
+            <div class="name">Outer 76</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ZnpFqydw/1.png" alt="Inner 77">
+            <div class="name">Inner 77</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/c1pFNdnD/chris11.png" alt="Outer 77">
+            <div class="name">Outer 77</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/yxdVVNGM/cleantemplate22.png" alt="Inner 78">
+            <div class="name">Inner 78</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/4NgDbyws/separator-2.png" alt="Outer 78">
+            <div class="name">Outer 78</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/WpZFJ8WL/newwww-tsat.png" alt="Inner 79">
+            <div class="name">Inner 79</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XNtPsjkB/pisw.png" alt="Outer 79">
+            <div class="name">Outer 79</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/tJzzLCN3/80-chat.png" alt="Inner 80">
+            <div class="name">Inner 80</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/g0Pn6qW0/80-pisw.png" alt="Outer 80">
+            <div class="name">Outer 80</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QdtrNWTF/AEh-Nw-G0r-ENM6.png" alt="Inner 81">
+            <div class="name">Inner 81</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NFfd8RYT/ft4oa-Hueh-HT0.png" alt="Outer 81">
+            <div class="name">Outer 81</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/TP3X5NSp/tsat-rempe.png" alt="Inner 82">
+            <div class="name">Inner 82</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/m2KcwCRL/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 82">
+            <div class="name">Outer 82</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/wT5bfzN8/fleva-tsat.png" alt="Inner 83">
+            <div class="name">Inner 83</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/d1vh98cK/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 83">
+            <div class="name">Outer 83</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Fsv7B8gt/fleva-tsat.png" alt="Inner 84">
+            <div class="name">Inner 84</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/J7P9fBj1/84.png" alt="Outer 84">
+            <div class="name">Outer 84</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NFKLyzxX/tsat-maik.png" alt="Inner 85">
+            <div class="name">Inner 85</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/G2HsYtL9/image.png" alt="Outer 85">
+            <div class="name">Outer 85</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/h4CDYmF5/C-Users-user-Desktop-haloo-tsat.png" alt="Inner 86">
+            <div class="name">Inner 86</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Qd7jVnF2/C-Users-user-Desktop-haloowen.png" alt="Outer 86">
+            <div class="name">Outer 86</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/tJcRWwQF/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 87">
+            <div class="name">Inner 87</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/4dZgcZYD/halo2.png" alt="Outer 87">
+            <div class="name">Outer 87</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/HxMBhBxq/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 88">
+            <div class="name">Inner 88</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XJ55wv7W/genethlia.png" alt="Outer 88">
+            <div class="name">Outer 88</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/hGw8vGTT/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 89">
+            <div class="name">Inner 89</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ZnmdvvRB/image.png" alt="Outer 89">
+            <div class="name">Outer 89</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/fTwyj8C7/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 90">
+            <div class="name">Inner 90</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Fs8tsRYf/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 90">
+            <div class="name">Outer 90</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/cCWLSnxN/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 91">
+            <div class="name">Inner 91</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/s2ZjGc1r/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 91">
+            <div class="name">Outer 91</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/2jnkRY7T/new-ana-tsat.png" alt="Inner 92">
+            <div class="name">Inner 92</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ncQvtCwg/new-ana.png" alt="Outer 92">
+            <div class="name">Outer 92</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Wzsjhwb6/christmas-tsat.png" alt="Inner 93">
+            <div class="name">Inner 93</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/j5bYF4N0/christmas.png" alt="Outer 93">
+            <div class="name">Outer 93</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/26jxcMnF/Navidad2018.png" alt="Inner 94">
+            <div class="name">Inner 94</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/9XDq1CvF/christmas.png" alt="Outer 94">
+            <div class="name">Outer 94</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/W3XMx3Tj/92874456-573198546945525-665962124085821440-n.png" alt="Inner 95">
+            <div class="name">Inner 95</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QNgt8PT9/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 95">
+            <div class="name">Outer 95</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Kcwdy4c8/blue-inimi-fata-gri.png" alt="Inner 96">
+            <div class="name">Inner 96</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/4xTqmM9C/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 96">
+            <div class="name">Outer 96</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/pd2cVQj8/ttt.png" alt="Inner 97">
+            <div class="name">Inner 97</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/XNyRz8k7/pasxa-pisw.png" alt="Outer 97">
+            <div class="name">Outer 97</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/J4s99WVX/TSAT.png" alt="Inner 98">
+            <div class="name">Inner 98</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/mk7BWxKB/PISV-LOVE.png" alt="Outer 98">
+            <div class="name">Outer 98</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/hvjB5zcW/chat-deiah.png" alt="Inner 99">
+            <div class="name">Inner 99</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/mkFdkBS1/deiah.png" alt="Outer 99">
+            <div class="name">Outer 99</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/rmQPHq8v/marbellatsat.png" alt="Inner 100">
+            <div class="name">Inner 100</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/7YvWQtDP/Marbella-y-Derek.png" alt="Outer 100">
+            <div class="name">Outer 100</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/SN2mcvdy/1.png" alt="Inner 101">
+            <div class="name">Inner 101</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Z5JZX5Zq/chris11.png" alt="Outer 101">
+            <div class="name">Outer 101</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/MK5K6Q9B/tsat.png" alt="Inner 102">
+            <div class="name">Inner 102</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/3x06SM0w/flevapisw.png" alt="Outer 102">
+            <div class="name">Outer 102</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/0QZPkgfs/TSAT-GIA-GKALERY.png" alt="Inner 103">
+            <div class="name">Inner 103</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/brHCc8Hx/radio-aksa.png" alt="Outer 103">
+            <div class="name">Outer 103</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/cCq8sFW7/tsat.png" alt="Inner 104">
+            <div class="name">Inner 104</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/4NQhgvSz/pisw-smile.png" alt="Outer 104">
+            <div class="name">Outer 104</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/fWYT0VDM/tsat-eterno.png" alt="Inner 105">
+            <div class="name">Inner 105</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/vT0K67mP/70.png" alt="Outer 105">
+            <div class="name">Outer 105</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/k5jdhHPM/tsatneww.png" alt="Inner 106">
+            <div class="name">Inner 106</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/PJY9h39w/neo-pisw.png" alt="Outer 106">
+            <div class="name">Outer 106</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/W4HgcQBq/92874456-573198546945525-665962124085821440-n.png" alt="Inner 107">
+            <div class="name">Inner 107</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/tCvXkpW6/70.png" alt="Outer 107">
+            <div class="name">Outer 107</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/BvxR1Pn2/TSAT-ANA.png" alt="Inner 108">
+            <div class="name">Inner 108</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/59kqvgLG/ANA-PISW.png" alt="Outer 108">
+            <div class="name">Outer 108</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/2yBqnQfR/tsattt.png" alt="Inner 109">
+            <div class="name">Inner 109</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/NGybdZsY/image.png" alt="Outer 109">
+            <div class="name">Outer 109</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/28qjbjTz/C-Users-xrist-Desktop-tsat-rempe.png" alt="Inner 110">
+            <div class="name">Inner 110</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Bn0vr9c4/rempet-pisw.png" alt="Outer 110">
+            <div class="name">Outer 110</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/pX6dd5HV/105tsat.png" alt="Inner 111">
+            <div class="name">Inner 111</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Tw0dvp06/105.png" alt="Outer 111">
+            <div class="name">Outer 111</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/4xpnF4DJ/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 112">
+            <div class="name">Inner 112</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/WbNvPNqN/pisw-smile.png" alt="Outer 112">
+            <div class="name">Outer 112</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/fLy3v8mY/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 113">
+            <div class="name">Inner 113</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/SjFJkq5G/blac-fondo.png" alt="Outer 113">
+            <div class="name">Outer 113</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/R0B6CMgM/taximia.png" alt="Inner 114">
+            <div class="name">Inner 114</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/FKVf7260/pisw.png" alt="Outer 114">
+            <div class="name">Outer 114</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/TP9GGMGx/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 115">
+            <div class="name">Inner 115</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/2yqf41Wj/psixoula.png" alt="Outer 115">
+            <div class="name">Outer 115</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/VNmL3Z3Q/51-2.png" alt="Inner 116">
+            <div class="name">Inner 116</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QxfbBvJy/image.png" alt="Outer 116">
+            <div class="name">Outer 116</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co/1GyrhmPv/0utv1o-V80vvt.png" alt="Inner 117">
+            <div class="name">Inner 117</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co/LX97G3rF/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 117">
+            <div class="name">Outer 117</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/FFc5BjNV/tsat.png" alt="Inner 118">
+            <div class="name">Inner 118</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QxQDHczY/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 118">
+            <div class="name">Outer 118</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/qMPvhN6N/tsat-nkalery.png" alt="Inner 119">
+            <div class="name">Inner 119</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/j53ss2r7/gkalery.png" alt="Outer 119">
+            <div class="name">Outer 119</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/cCyJnfLf/tsat-anadromes.png" alt="Inner 120">
+            <div class="name">Inner 120</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/MKZSr94N/anadromes-pisw.png" alt="Outer 120">
+            <div class="name">Outer 120</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/JnYbkGBZ/150tsat.png" alt="Inner 121">
+            <div class="name">Inner 121</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/PqGVCFks/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 121">
+            <div class="name">Outer 121</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/qqRBdjS1/tsat-50-2.png" alt="Inner 122">
+            <div class="name">Inner 122</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/0Ns8N8h8/50.png" alt="Outer 122">
+            <div class="name">Outer 122</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/qqLxjF1t/tsat-xristoygenna.png" alt="Inner 123">
+            <div class="name">Inner 123</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/GmNJ7Gxz/xristoygenna-pisw.png" alt="Outer 123">
+            <div class="name">Outer 123</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/FzHrQr7B/Plantilla-Html5-Cajita-Pcback-By-Uniik-Texturas.png" alt="Inner 124">
+            <div class="name">Inner 124</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/HkypmPkc/rempe.png" alt="Outer 124">
+            <div class="name">Outer 124</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/7ZWMFLtf/TSAT-FLEVA.png" alt="Inner 125">
+            <div class="name">Inner 125</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/rmS1RNVY/FLEVA.png" alt="Outer 125">
+            <div class="name">Outer 125</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/y8DvYGGX/zeygari-tsat.png" alt="Inner 126">
+            <div class="name">Inner 126</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/267xKNqy/Plantilla-Html5-Background-Fondo-Trasero-By-Uniik.png" alt="Outer 126">
+            <div class="name">Outer 126</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/DzKdKDWk/tsat-ch.png" alt="Inner 127">
+            <div class="name">Inner 127</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/fWgcbk35/ch.png" alt="Outer 127">
+            <div class="name">Outer 127</div>
+            <div class="price">Price: 400 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/nrhfr7NT/1.gif" alt=" 01">
+            <div class="name"> 01</div>
+            <div class="price">Price:1500 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/yY5GHFds/3.gif" alt=" 02">
+            <div class="name"> 02</div>
+            <div class="price">Price: 1500 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/QNSrwXzs/33.gif" alt=" 03">
+            <div class="name"> 03</div>
+            <div class="price">Price: 1500 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/ZRN60bWM/anigif.gif" alt=" 04">
+            <div class="name"> 04</div>
+            <div class="price">Price: 1500 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/Y9vyMrvP/55.gif" alt=" 05">
+            <div class="name"> 05</div>
+            <div class="price">Price: 1500 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/PrHR9RR8/anigif.gif" alt=" 06">
+            <div class="name"> 06</div>
+            <div class="price">Price: 1500 xats</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.postimg.cc/mkVRXyFW/777.gif" alt=" 07">
+            <div class="name"> 07</div>
+            <div class="price">Price: 1500 xats</div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        const glitterContainer = document.getElementById('glitter');
+        for (let i = 0; i < 120; i++) {
+            const spark = document.createElement('span');
+            spark.style.left = Math.random() * 100 + '%';
+            spark.style.top = Math.random() * 100 + '%';
+            spark.style.animationDelay = (Math.random() * 2.5) + 's';
+            spark.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+            glitterContainer.appendChild(spark);
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+            });
+        });
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
