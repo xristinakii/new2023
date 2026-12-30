@@ -21,8 +21,9 @@
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(143, 75, 181, .28), transparent 48%),
-                linear-gradient(135deg, var(--plum-800) 0%, var(--plum-900) 48%, var(--plum-950) 100%);
+                radial-gradient(ellipse at 4% 12%, rgba(196, 126, 255, .48), transparent 34%),
+                radial-gradient(ellipse at 96% 70%, rgba(133, 65, 174, .25), transparent 42%),
+                linear-gradient(115deg, #55236f 0%, #351449 48%, #281039 100%);
             background-attachment: fixed;
             color: var(--white);
             display: flex;
@@ -32,34 +33,102 @@
             min-height: 100vh;
             overflow-x: hidden;
             padding: 18px 12px 40px;
+            position: relative;
+            isolation: isolate;
+        }
+
+        /* Fine star field like the supplied purple reference */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,.92) 0 1px, transparent 1.8px),
+                radial-gradient(circle, rgba(239,215,255,.88) 0 1.15px, transparent 2px),
+                radial-gradient(circle, rgba(255,255,255,.5) 0 .7px, transparent 1.5px);
+            background-size: 79px 83px, 127px 119px, 43px 47px;
+            background-position: 8px 11px, 41px 29px, 17px 37px;
+            opacity: .7;
+            animation: starTwinkle 4.5s ease-in-out infinite alternate;
+        }
+
+        /* Floating butterfly accents */
+        body::after {
+            content: '🦋     ✧          🦋';
+            position: fixed;
+            z-index: 0;
+            top: 150px;
+            right: 5%;
+            font-size: clamp(18px, 2.4vw, 27px);
+            letter-spacing: 10px;
+            filter: drop-shadow(0 0 6px #f0caff) drop-shadow(0 0 13px #c46aff);
+            opacity: .72;
+            pointer-events: none;
+            animation: butterflyDrift 7s ease-in-out infinite;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes starTwinkle {
+            from { opacity: .48; filter: brightness(.9); }
+            to { opacity: .88; filter: brightness(1.35); }
+        }
+
+        @keyframes butterflyDrift {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(12px) rotate(3deg); }
         }
 
         h1 {
             position: relative;
             width: min(100%, 980px);
-            margin: 12px auto 28px;
-            padding: 20px 12px 22px;
-            color: var(--lilac-bright);
+            margin: 0 auto 28px;
+            padding: 30px 16px 27px;
+            color: #fffaff;
             text-align: center;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(2rem, 5vw, 3.2rem);
             font-weight: 700;
-            letter-spacing: 2px;
-            text-shadow: 0 0 8px #d9a8ff, 0 0 20px rgba(205, 143, 255, .75), 0 0 38px rgba(174, 99, 231, .4);
-            border-bottom: 1px solid rgba(217, 168, 255, .8);
+            letter-spacing: 4px;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 12px rgba(255,255,255,.95),
+                0 0 25px rgba(233,190,255,.9),
+                0 0 42px rgba(191,126,255,.65);
+            background: linear-gradient(115deg, rgba(95, 48, 119, .78), rgba(58, 25, 79, .84));
+            border: 1px solid rgba(232, 205, 255, .58);
+            border-radius: 17px;
+            box-shadow:
+                0 8px 28px rgba(14, 4, 25, .35),
+                0 0 22px rgba(206, 154, 255, .2),
+                inset 0 0 22px rgba(236, 213, 255, .09);
+            backdrop-filter: blur(5px);
+        }
+
+        h1::before {
+            content: '♛ ✦ ♛';
+            display: block;
+            margin-bottom: 7px;
+            color: #f7eaff;
+            font-size: 15px;
+            letter-spacing: 5px;
+            text-shadow: 0 0 8px #fff, 0 0 15px #d9a8ff;
         }
 
         h1::after {
-            content: '';
-            position: absolute;
-            width: 90px;
-            height: 3px;
-            border-radius: 50%;
-            background: var(--lilac-bright);
-            box-shadow: 0 0 12px 4px rgba(217, 168, 255, .75);
-            bottom: -2px;
-            left: 50%;
-            transform: translateX(-50%);
+            content: '♡ MY PURPLE WORLD ♡';
+            display: block;
+            margin-top: 9px;
+            color: #f3e5ff;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 8px #e6c6ff;
         }
 
         .gallery {
@@ -79,8 +148,8 @@
             width: 404px;
             max-width: calc(100vw - 28px);
             padding: 11px;
-            background: linear-gradient(145deg, rgba(76, 39, 98, .96), rgba(34, 15, 48, .98));
-            border: 1px solid rgba(217, 168, 255, .72);
+            background: linear-gradient(145deg, rgba(88, 48, 112, .82), rgba(42, 19, 59, .88));
+            border: 1px solid rgba(226, 197, 250, .55);
             border-radius: 13px;
             box-shadow: 0 0 10px rgba(190, 126, 238, .28), inset 0 0 14px rgba(217, 168, 255, .07);
             transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
