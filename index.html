@@ -50,11 +50,10 @@
         /* Frame glitter - moving along the border */
         .frame-glitter {
             position: absolute;
-            inset: -3px;
-            border-radius: 25px;
+            inset: 0;
+            border-radius: 22px;
             pointer-events: none;
             z-index: 20;
-            overflow: hidden;
         }
         .frame-glitter span {
             position: absolute;
@@ -149,9 +148,9 @@
         }
         @keyframes borderTravel {
             0%   { left: 0%; top: 0%; }
-            25%  { left: 100%; top: 0%; }
-            50%  { left: 100%; top: 100%; }
-            75%  { left: 0%; top: 100%; }
+            25%  { left: calc(100% - 7px); top: 0%; }
+            50%  { left: calc(100% - 7px); top: calc(100% - 7px); }
+            75%  { left: 0%; top: calc(100% - 7px); }
             100% { left: 0%; top: 0%; }
         }
         @keyframes diamondShine {
@@ -394,7 +393,7 @@ body::before {
     </div>
 </div>
 <div class="footer-text">
-    <p>© 2027 𝓒𝓱𝓻𝓲𝓼𝓽𝓲𝓷𝓪 </p>
+    <p>© 2024 𝓒𝓱𝓻𝓲𝓼𝓽𝓲𝓷𝓪. All rights reserved.</p>
 </div>
 
 
@@ -416,13 +415,15 @@ body::before {
 
     // Generate many diamonds that travel around the frame border
     const frame = document.getElementById('frameGlitter');
-    const frameCount = 60;
-    for (let i = 0; i < frameCount; i++) {
-        const d = document.createElement('span');
-        const start = i / frameCount;
-        d.style.animation = `borderTravel 14s linear infinite, diamondShine 1.5s ease-in-out infinite alternate`;
-        d.style.animationDelay = (start * -14) + 's, ' + (Math.random() * 1.5) + 's';
-        frame.appendChild(d);
+    if (frame) {
+        const frameCount = 80;
+        for (let i = 0; i < frameCount; i++) {
+            const d = document.createElement('span');
+            const start = i / frameCount;
+            d.style.animation = `borderTravel 35s linear infinite, diamondShine 1.5s ease-in-out infinite alternate`;
+            d.style.animationDelay = (start * -35) + 's, ' + (Math.random() * 1.5) + 's';
+            frame.appendChild(d);
+        }
     }
 </script>
 </html>
