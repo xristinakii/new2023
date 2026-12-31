@@ -69,6 +69,77 @@
             animation: diamondShine 1.5s ease-in-out infinite alternate;
         }
 
+        /* Elegant animated feather signature */
+        .corner-signature {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 99999;
+            width: 260px;
+            height: 66px;
+            transform: scale(.78);
+            transform-origin: top left;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .corner-signature .signature-writing {
+            position: absolute;
+            left: 5px;
+            top: 15px;
+            display: inline-flex;
+            align-items: baseline;
+            color: #fffaff;
+            font-family: "URW Chancery L", "Segoe Script", "Brush Script MT", cursive;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 39px;
+            line-height: 1.15;
+            letter-spacing: .5px;
+            text-shadow: 0 0 3px #fff, 0 0 9px #e6b8ff, 0 0 19px #a855f7;
+        }
+        .corner-signature .signature-writing span {
+            display: inline-block;
+            opacity: 0;
+            animation: writeLetter 7s ease-in-out infinite;
+        }
+        .corner-signature .signature-writing span:nth-child(1) { animation-delay: .35s; }
+        .corner-signature .signature-writing span:nth-child(2) { animation-delay: .62s; }
+        .corner-signature .signature-writing span:nth-child(3) { animation-delay: .89s; }
+        .corner-signature .signature-writing span:nth-child(4) { animation-delay: 1.16s; }
+        .corner-signature .signature-writing span:nth-child(5) { animation-delay: 1.43s; }
+        .corner-signature .signature-writing span:nth-child(6) { animation-delay: 1.70s; }
+        .corner-signature .signature-writing span:nth-child(7) { animation-delay: 1.97s; }
+        .corner-signature .signature-writing span:nth-child(8) { animation-delay: 2.24s; }
+        .corner-signature .signature-writing span:nth-child(9) { animation-delay: 2.51s; }
+        @keyframes writeLetter {
+            0%, 4% { opacity: 0; filter: blur(2px); transform: translateY(4px); }
+            12%, 78% { opacity: 1; filter: blur(0); transform: translateY(0); }
+            92%, 100% { opacity: 0; filter: blur(2px); transform: translateY(0); }
+        }
+        .corner-signature .signature-pen {
+            position: absolute;
+            left: -24px;
+            top: -2px;
+            width: 46px;
+            height: 46px;
+            overflow: visible;
+            filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #b879ff);
+            transform-origin: 50% 50%;
+            animation: featherWrites 7s ease-in-out infinite;
+        }
+        .corner-signature .signature-pen svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        @keyframes featherWrites {
+            0%, 4% { transform: translate(0, 0) rotate(32deg); opacity: 0; }
+            8% { opacity: 1; }
+            58% { transform: translate(215px, 15px) rotate(32deg); opacity: 1; }
+            78% { transform: translate(215px, 15px) rotate(32deg); opacity: 0; }
+            92%, 100% { transform: translate(0, 0) rotate(32deg); opacity: 0; }
+        }
         .profile-cover {
             width: calc(100% + 60px);
             height: 250px;
@@ -214,6 +285,41 @@
             box-shadow: 0 7px 22px rgba(194, 129, 255, .42);
         }
 
+        /* Embedded RadioFleva xat chat */
+        .chat-section {
+            width: min(100%, 760px);
+            margin: 34px auto 8px;
+            padding: 18px;
+            box-sizing: border-box;
+            border: 1px solid rgba(224, 190, 255, .62);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(91, 42, 128, .82), rgba(31, 12, 49, .94));
+            box-shadow: 0 0 24px rgba(183, 118, 255, .28), inset 0 1px 0 rgba(255,255,255,.12);
+            position: relative;
+            z-index: 1;
+        }
+        .chat-section h2 {
+            margin: 0 0 14px;
+            text-align: center;
+            color: #f1ddff;
+            font-size: 1.35rem;
+            text-shadow: 0 0 12px rgba(204, 153, 255, .75);
+        }
+        .chat-frame-wrap {
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(238, 216, 255, .55);
+            background: #210d35;
+        }
+        .chat-frame-wrap iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         .info-cards {
             display: flex;
             justify-content: space-between;
@@ -269,10 +375,13 @@
         @media (max-width: 640px) {
             body { padding: 10px 8px; }
             .profile-container { padding: 0 14px 18px; border-radius: 16px; }
+            .corner-signature { top: 15px; left: 15px; transform: rotate(-6deg) scale(.78); transform-origin: top left; }
             .profile-cover { width: calc(100% + 28px); margin-left: -14px; height: 205px; }
             .avatar-container { top: 139px; width: 132px; height: 132px; }
             .profile-details { margin-top: 82px; }
             .profile-buttons a { padding: 11px 17px; }
+            .chat-section { margin-top: 26px; padding: 12px; }
+            .chat-frame-wrap { height: 480px; }
             .info-card { min-width: 100%; }
         }
     
@@ -340,6 +449,34 @@ body::before {
 </head>
 <body>
 
+<div class="corner-signature" aria-label="Christina">
+  <span class="signature-writing"><span>C</span><span>h</span><span>r</span><span>i</span><span>s</span><span>t</span><span>i</span><span>n</span><span>a</span></span>
+  <span class="signature-pen" aria-hidden="true">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="featherMetal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d8c8ed"/>
+          <stop offset=".58" stop-color="#8f65bd"/><stop offset=".82" stop-color="#f8efff"/>
+          <stop offset="1" stop-color="#aaa0b9"/>
+        </linearGradient>
+        <linearGradient id="quill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#a78acb"/><stop offset="1" stop-color="#eee"/>
+        </linearGradient>
+      </defs>
+      <!-- feather vane -->
+      <path d="M12 73 C9 49 18 18 76 7 C82 42 57 75 12 73Z" fill="url(#featherMetal)" stroke="#fff" stroke-width="1.7"/>
+      <path d="M13 73 Q47 44 76 7" fill="none" stroke="#fff" stroke-width="2.3"/>
+      <g stroke="#6f4a99" stroke-width="1.4" opacity=".8" fill="none">
+        <path d="M22 65 L18 43 M30 58 L23 32 M39 51 L34 24 M48 43 L47 18 M56 35 L61 14"/>
+        <path d="M22 65 L43 67 M31 57 L54 59 M41 48 L64 49 M51 39 L72 37"/>
+      </g>
+      <!-- silver nib and fine writing point -->
+      <path d="M13 73 L4 94 L24 82 L13 73Z" fill="url(#quill)" stroke="#fff" stroke-width="1.5"/>
+      <path d="M13 73 L14 88" stroke="#5b3b7c" stroke-width="1.2"/>
+      <circle cx="13" cy="73" r="2.2" fill="#fff"/>
+    </svg>
+  </span>
+</div>
 <div class="butterfly-layer" aria-hidden="true">
   <span class="floating-butterfly">🦋</span>
   <span class="floating-butterfly">🦋</span>
@@ -369,6 +506,18 @@ body::before {
 				
             </div>
         </div>
+        <section class="chat-section" aria-label="RadioFleva chat">
+            <h2>💜 Chat with Christina 💜</h2>
+            <div class="chat-frame-wrap">
+                <iframe
+                    src="https://xat.com/embed/chat.php#gn=radiofleva"
+                    title="RadioFleva live chat"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="autoplay; clipboard-write"
+                ></iframe>
+            </div>
+        </section>
         <div class="info-cards">
     <div class="info-card">
         <h3>About Me</h3>
@@ -393,7 +542,7 @@ body::before {
     </div>
 </div>
 <div class="footer-text">
-    <p>© 2027 𝓒𝓱𝓻𝓲𝓼𝓽𝓲𝓷𝓪.</p>
+    <p>© 2024 𝓒𝓱𝓻𝓲𝓼𝓽𝓲𝓷𝓪. All rights reserved.</p>
 </div>
 
 
